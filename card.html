@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Следующий шаг</title>
+<link rel="stylesheet" href="lsh://kit/kit.css">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: clamp(18px, 7vw, 72px); }
+main { max-width: 620px; margin-inline: auto; }
+h1 { margin: 0 0 24px; color: var(--ink); font: 600 clamp(30px, 6vw, 52px)/1.05 var(--font-sans); }
+label { display: grid; gap: 6px; margin-block: 16px; color: var(--ink); font-weight: 600; }
+textarea { width: 100%; resize: vertical; padding: 12px; min-height: 66px; font: inherit; font-weight: normal; border-radius: 8px; background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); }
+textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+output { color: var(--ink-2); font-size: var(--text-sm); }
+</style>
+</head>
+<body>
+<main>
+<h1>Следующий шаг</h1>
+<label>Что хочу сделать<textarea id="goal" placeholder="Например, подготовить демо"></textarea></label>
+<label>С чего начну<textarea id="action" placeholder="Открыть прототип и пройти один сценарий"></textarea></label>
+<label>Как пойму, что готово<textarea id="result" placeholder="Другой человек сам повторил сценарий"></textarea></label>
+<output aria-live="polite">Записи сохраняются в этом браузере.</output>
+</main>
+<script>
+const fields = [...document.querySelectorAll('textarea')];
+const status = document.querySelector('output');
+function restore() {
+  for (const field of fields) field.value = localStorage.getItem(field.id) || '';
+}
+try { restore(); } catch { status.textContent = 'Браузер не разрешил сохранять записи.'; }
+for (const field of fields) field.addEventListener('input', () => {
+  try {
+    localStorage.setItem(field.id, field.value);
+    status.textContent = 'Сохранено в этом браузере.';
+  } catch { status.textContent = 'Не удалось сохранить. Скопируйте текст перед закрытием.'; }
+});
+addEventListener('storage', restore);
+</script>
+</body>
+</html>

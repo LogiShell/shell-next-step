@@ -1,0 +1,11 @@
+{
+  "id": "next-step",
+  "name": "Следующий шаг",
+  "version": "0.1.0",
+  "tools": [
+    {"id":"card","title":"Карточка","icon":"→","description":"Запишите дело, ближайшее действие и признак готовности.","page":"card.html"}
+  ],
+  "shells": [
+    {"id":"main","title":"Следующий шаг","description":"Рабочая карточка и блокнот для одного дела.","tools":["card","core.notes"],"home":"card"}
+  ]
+}
