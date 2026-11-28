@@ -19,9 +19,9 @@ output { color: var(--ink-2); font-size: var(--text-sm); }
 <body>
 <main>
 <h1>Следующий шаг</h1>
-<label>Что хочу сделать<textarea id="goal" placeholder="Например, подготовить демо"></textarea></label>
-<label>С чего начну<textarea id="action" placeholder="Открыть прототип и пройти один сценарий"></textarea></label>
-<label>Как пойму, что готово<textarea id="result" placeholder="Другой человек сам повторил сценарий"></textarea></label>
+<label>Что хочу сделать<textarea disabled id="goal" placeholder="Например, подготовить демо"></textarea></label>
+<label>С чего начну<textarea disabled id="action" placeholder="Открыть прототип и пройти один сценарий"></textarea></label>
+<label>Как пойму, что готово<textarea disabled id="result" placeholder="Другой человек сам повторил сценарий"></textarea></label>
 <output aria-live="polite">Записи сохраняются в этом браузере.</output>
 </main>
 <script>
@@ -38,6 +38,7 @@ for (const field of fields) field.addEventListener('input', () => {
   } catch { status.textContent = 'Не удалось сохранить. Скопируйте текст перед закрытием.'; }
 });
 addEventListener('storage', restore);
+for (const field of fields) field.disabled = false;
 </script>
 </body>
 </html>
