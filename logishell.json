@@ -1,11 +1,11 @@
 {
   "id": "next-step",
-  "name": "Следующий шаг",
-  "version": "0.1.0",
+  "name": "Daybook",
+  "version": "0.2.0",
   "tools": [
-    {"id":"card","title":"Карточка","icon":"→","description":"Запишите дело, ближайшее действие и признак готовности.","page":"card.html"}
+    {"id":"card","title":"Today","icon":"↗","description":"Keep your next action and its working brief together.","page":"card.html"}
   ],
   "shells": [
-    {"id":"main","title":"Следующий шаг","description":"Рабочая карточка и блокнот для одного дела.","tools":["card","core.notes"],"home":"card"}
+    {"id":"main","title":"Daybook","description":"A quiet desk for one piece of work.","tools":["card","core.notes"],"home":"card"}
   ]
 }
