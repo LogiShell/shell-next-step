@@ -6,48 +6,47 @@
 <title>Today · Daybook</title>
 <link rel="stylesheet" href="lsh://kit/kit.css">
 <style>
-* { box-sizing: border-box; }
-:root { color-scheme:light; --paper:#f6f4ec; --type:#28332c; --soft:#546257; --rule:#c6cbbe; --green:#264f3b; }
-html, body { margin:0; min-height:100%; background:var(--paper) none; color:var(--type); }
-body { padding:clamp(22px,5vw,78px); font:400 16px/1.5 var(--font-sans,Arial,sans-serif); }
-main { max-width:1180px; margin:auto; }
-header { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; padding-bottom:14px; border-bottom:1px solid var(--green); }
-header strong { color:var(--green); font-size:16px; letter-spacing:-.025em; }
-time,output { color:var(--soft); font-size:13px; }
-.desk { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(220px,.85fr); gap:clamp(32px,7vw,105px); margin-top:clamp(38px,7vh,88px); }
-h1 { margin:0 0 22px; color:var(--type); font:400 clamp(46px,6vw,86px)/1.02 Georgia,serif; letter-spacing:-.055em; }
-h2 { color:var(--type); margin:0 0 24px; font:400 clamp(24px,3vw,37px)/1.15 Georgia,serif; letter-spacing:-.035em; }
-label { display:block; color:var(--soft); font-size:14px; font-weight:550; }
-textarea { display:block; width:100%; resize:vertical; margin:6px 0 24px; padding:7px 0; border:0; border-bottom:1px solid var(--rule); border-radius:0; background:transparent; color:var(--type); font:inherit; }
-textarea::placeholder { color:#737d72; opacity:1; }
-#action { min-height:95px; margin-top:10px; font:400 clamp(20px,2.2vw,32px)/1.42 Georgia,serif; }
-aside { padding-left:clamp(20px,3vw,50px); border-left:1px solid var(--rule); }
-aside textarea { min-height:56px; font-size:16px; }
-button { border:0; border-radius:5px; padding:10px 16px; background:var(--green); color:white; font:600 14px/1.4 var(--font-sans,Arial,sans-serif); cursor:pointer; }
-button:disabled { background:#d9ddd2; color:#626b60; cursor:default; }
-button:focus-visible,textarea:focus-visible { outline:2px solid #367349; outline-offset:4px; }
-.actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
-#notebook { padding:4px 0; background:none; color:var(--green); text-decoration:underline; text-underline-offset:4px; }
-[data-done=true] #action { color:var(--soft); text-decoration:line-through; }
-@media(max-width:690px) { body { padding:22px 20px 38px; } .desk { grid-template-columns:1fr; gap:34px; margin-top:30px; } aside { border:0; border-top:1px solid var(--rule); padding:22px 0 0; } h1 { margin-bottom:16px; } aside textarea { margin-bottom:14px; } }
+* { box-sizing:border-box; }
+html,body { margin:0; min-height:100%; background:var(--bg, #181a1f) none; color:var(--ink); }
+body { font:400 16px/1.5 var(--font-sans,system-ui,sans-serif); padding:clamp(22px,5vw,72px); }
+main { max-width:900px; margin:0 auto; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:baseline; border-bottom:1px solid var(--border); padding:0 0 18px; }
+h1 { font:600 clamp(25px,3vw,38px)/1.18 var(--font-sans,system-ui); letter-spacing:-.035em; color:var(--ink); margin:0; }
+time,output { font-size:13px; color:var(--ink-2); }
+.desk { padding-top:26px; }
+label { display:block; font-size:14px; font-weight:600; color:var(--ink); }
+textarea { display:block; margin:8px 0 14px; padding:12px 14px; width:100%; resize:vertical; min-height:52px; color:var(--ink); background:var(--surface); border:1px solid var(--border-strong); border-radius:7px; font:inherit; }
+textarea::placeholder { color:var(--ink-2); }
+#action { font-size:19px; }
+.actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; min-height:36px; }
+button { cursor:pointer; border:1px solid var(--border-strong); color:var(--ink); background:var(--surface); border-radius:6px; padding:7px 12px; font:600 14px/1.4 var(--font-sans,system-ui); }
+#done:not(:disabled) { background:var(--ink); color:var(--bg); }
+button[disabled] { opacity:.55; cursor:default; }
+[hidden] { display:none!important; }
+button:focus-visible,textarea:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+details { border-block:1px solid var(--border); margin:24px 0 14px; padding:12px 0; }
+summary { cursor:pointer; color:var(--ink); font-weight:550; }
+.brief { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; padding-top:16px; }
+#notebook,#sample { font-weight:500; background:transparent; }
+[data-done=true] #action { text-decoration:line-through; color:var(--ink-2); }
+@media(max-width:600px) { body { padding:20px 16px; } .brief { grid-template-columns:1fr;gap:0; } }
 </style>
 </head>
 <body>
 <main>
-<header><strong>Daybook</strong><time id="date"></time></header>
+<header><h1>Today</h1><time id="date"></time></header>
 <div class="desk">
-<section id="focus" aria-labelledby="heading">
-<h1 id="heading">Next step</h1>
-<label for="action">What will you do next?</label>
-<textarea id="action" rows="2" placeholder="Send the first draft to Jamie" disabled></textarea>
-<div class="actions"><button id="done" type="button" disabled>Mark done</button><output aria-live="polite">Saved in this browser as you type.</output></div>
+<section id="focus" aria-label="Current action">
+<label for="action">Next action</label>
+<textarea id="action" rows="2" placeholder="What will you pick up next?" disabled></textarea>
+<div class="actions"><button id="done" type="button" disabled>Mark done</button><button id="sample" type="button" hidden>Try an example</button><output aria-live="polite">Saved on this browser.</output></div>
 </section>
-<aside aria-labelledby="brief">
-<h2 id="brief">Working brief</h2>
-<label for="goal">Goal</label><textarea id="goal" rows="2" placeholder="What are you working towards?" disabled></textarea>
-<label for="result">Done when</label><textarea id="result" rows="2" placeholder="What will a good result look like?" disabled></textarea>
+<details id="brief"><summary>Working brief</summary>
+<div class="brief">
+<div><label for="goal">Goal</label><textarea id="goal" rows="2" placeholder="What are you working towards?" disabled></textarea></div>
+<div><label for="result">Done when</label><textarea id="result" rows="2" placeholder="How will you know it is ready?" disabled></textarea></div>
+</div></details>
 <button id="notebook" type="button">Open notebook ↗</button>
-</aside>
 </div>
 </main>
 <script>
@@ -60,7 +59,9 @@ const date = document.getElementById('date');
 const now = new Date();
 date.textContent = new Intl.DateTimeFormat('en', {weekday:'long', month:'long', day:'numeric'}).format(now);
 date.dateTime = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+const sample = document.getElementById('sample');
 function renderDone() {
+  sample.hidden = fields.some(field => field.value.trim());
   const complete = localStorage.getItem('complete') === 'true';
   focus.dataset.done = String(complete);
   done.disabled = !action.value.trim();
@@ -73,6 +74,15 @@ function restore() {
   } catch { status.textContent = 'Storage is unavailable in this browser.'; }
 }
 restore();
+const brief = document.getElementById('brief');
+brief.open = Boolean(document.getElementById('goal').value || document.getElementById('result').value);
+sample.addEventListener('click', () => {
+  if (fields.some(field => field.value.trim())) return;
+  const example = {action:'Send the revised draft to Jamie',goal:'Get the proposal ready for review',result:'Jamie has a link to the draft and can leave comments'};
+  for (const field of fields) { field.value = example[field.id]; field.dispatchEvent(new Event('input')); }
+  brief.open = true;
+  action.focus();
+});
 for (const field of fields) {
   field.disabled = false;
   field.addEventListener('input', () => {
